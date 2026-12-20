@@ -36,6 +36,8 @@ try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception:
     pass
+if os.name == "nt":
+    os.system("")  # turn on ANSI colours in the Windows console
 USE_COLOR = sys.stdout.isatty() and os.environ.get("NO_COLOR") is None
 
 
