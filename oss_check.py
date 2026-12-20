@@ -38,7 +38,7 @@ except Exception:
     pass
 if os.name == "nt":
     os.system("")  # turn on ANSI colours in the Windows console
-USE_COLOR = sys.stdout.isatty() and os.environ.get("NO_COLOR") is None
+USE_COLOR = (sys.stdout.isatty() or bool(os.environ.get("FORCE_COLOR"))) and os.environ.get("NO_COLOR") is None
 
 
 def c(text, code):
@@ -135,10 +135,10 @@ def main():
         n = last_page(h, 1) if h else 0
         n = max(n - 1, 0)  # minus the owner
         if n > best:
-            best, best_repo = n, r["full_name"]
+            best, best_repo = n, r["name"]
     m_con = best >= 20
     line(OK if m_con else NO, "A repo you maintain with 20+ external contributors (last 12 months)",
-         f"approx: {best} all-time contributors besides you" + (f" on {best_repo}" if best_repo else ""))
+         f"approx: {best} all-time contributors" + (f" on {best_repo}" if best_repo else ""))
 
     dl, parts = 0, []
     for p in a.npm:
